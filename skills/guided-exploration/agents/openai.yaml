@@ -1,0 +1,4 @@
+interface:
+  display_name: "Guided exploration"
+  short_description: "Visual walkthroughs with pauses and an HTML recap"
+  default_prompt: "Use $guided-exploration to walk me through this subject, one visual step at a time, waiting for my acknowledgment."

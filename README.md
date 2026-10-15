@@ -21,3 +21,11 @@ Use when you want to:
 - Review identity, auth, control-plane, or infrastructure changes end-to-end
 
 Invoke with `/summarize-pr-architecture` or describe the task and the skill triggers automatically.
+
+### [guided-exploration](./skills/guided-exploration/SKILL.md)
+
+Walk through a change, PR review, system, or concept one step at a time. The skill maps the full exploration first, gives each step a visual and concrete example, and waits for acknowledgment before continuing.
+
+Questions stay linked to their steps so you can return to the walkthrough after a detour. At the end, the skill offers an interactive HTML recap with visuals and collapsible side questions.
+
+Invoke with `$guided-exploration` or ask for a guided walkthrough with pauses between steps.
