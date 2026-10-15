@@ -20,7 +20,7 @@ Include navigation between steps and at least one interaction that helps explain
 
 Use the actual example to drive the interaction. Clearly label a simulation or teaching model and explain where it differs from the real system. Do not imply that a browser simulation verifies implementation behavior.
 
-Make visuals available when the document opens. Prefer inline SVG and embedded assets for portability. If using Mermaid, render it ahead of time or provide a readable fallback. Avoid a runtime dependency on a remote renderer.
+Make visuals available when the document opens. Prefer inline SVG and embedded assets for portability. If using Mermaid.js, render it ahead of time or provide a rendered SVG or image fallback. Do not use ASCII art or text diagrams as a fallback. Avoid a runtime dependency on a remote renderer.
 
 Use semantic headings, keyboard-operable controls, visible focus, readable contrast, and a responsive layout. Keep the main explanation readable if JavaScript is unavailable. Provide useful text for diagrams and print styles that reveal the side questions.
 

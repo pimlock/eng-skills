@@ -23,14 +23,20 @@ For each step:
 
 - Identify its ID, title, and position in the map.
 - Explain the concrete behavior first. Then introduce the terms and mechanism needed to understand it.
-- Include a visual that teaches this step. Use a diagram, annotated code sketch, rendered HTML, generated image, or another suitable visual. Text that merely says a visual exists does not satisfy this requirement.
+- Include a visual that teaches this step. Use Mermaid.js, image generation, or SVG according to the guidance below. Text that merely says a visual exists does not satisfy this requirement.
 - Walk through a concrete example with specific actors, inputs, transitions, and results as applicable. Connect it to the continuing example when one exists.
 - Distinguish confirmed behavior, proposed behavior, and teaching simplifications. State material evidence gaps. Link source evidence for claims about real implementations.
 - State the main takeaway, then invite questions or acknowledgment. For example: "What should we unpack here? Say 'next' when you want step S3."
 
 Keep the step small enough for discussion. A broad step can have substeps, but each substep needs the same visual, example, and acknowledgment gate. Update the map visibly.
 
-Use the simplest visual that explains the mechanism. Prefer Mermaid for a small static flow or inline SVG/HTML for state changes. Use image generation when an illustration helps. If the interface cannot render a visual, provide a readable text diagram or an accessible local visual artifact.
+Choose the format that best explains the step:
+
+- Use Mermaid.js for flows, sequences, relationships, and state diagrams that benefit from automatic layout.
+- Use image generation for illustrations, visual analogies, and scenes that need a pictorial explanation.
+- Use SVG for precise layouts, annotated structures, and diagrams that need custom geometry. Embed SVG in HTML when interaction helps.
+
+Do not use ASCII art, Unicode box drawings, or text diagrams. Their alignment can break in the chat interface. If the chosen format cannot render inline, render it to an image or provide a viewable local artifact. Keep a short textual explanation alongside the visual. Raw diagram source alone does not satisfy the visual requirement.
 
 ## Pause and handle questions
 
