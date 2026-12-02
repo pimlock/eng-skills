@@ -1,11 +1,6 @@
----
-name: review-lens-pragmatism
-description: Pragmatism review lens - finds code that does not need to exist, reimplements what the codebase or standard library already has, adds speculative flexibility, or costs more to maintain than the problem warrants. Use when asked whether a change is over-engineered, could be smaller, or is worth its maintenance cost, or when dispatched by review-panel.
----
-
 # Pragmatism lens
 
-The cheapest code to maintain is code that was never written. Find what this change could drop and still meet its intent. Report in the shape of the review-panel findings contract (`../review-panel/references/findings-contract.md`).
+The cheapest code to maintain is code that was never written. Find what this change could drop and still meet its intent. Report in the shape of the review-panel findings contract (`../../references/findings-contract.md`).
 
 When the brief lists area checklists, read them first. Apply the items tagged with this lens alongside the sections below, and cite the item when a finding relies on it.
 

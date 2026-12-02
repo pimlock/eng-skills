@@ -1,11 +1,6 @@
----
-name: review-lens-security
-description: Security review lens for a code change - trust boundaries, sandbox escape, supervisor impersonation, policy bypass, credential exposure, authn and authz before dispatch, least privilege on mounts and RBAC, and resource exhaustion from untrusted input. Use when a change touches sandbox, supervisor, policy, providers, auth, TLS, mounts, network egress, or untrusted input, or when dispatched by review-panel.
----
-
 # Security lens
 
-Ask one question: can an attacker do more after this change than policy and platform intent allow? Report in the shape of the review-panel findings contract (`../review-panel/references/findings-contract.md`). A security finding states the attack path, including the attacker's starting position, each step, and what they gain.
+Ask one question: can an attacker do more after this change than policy and platform intent allow? Report in the shape of the review-panel findings contract (`../../references/findings-contract.md`). A security finding states the attack path, including the attacker's starting position, each step, and what they gain.
 
 When the brief lists area checklists, read them first. Apply the items tagged with this lens alongside the sections below, and cite the item when a finding relies on it.
 

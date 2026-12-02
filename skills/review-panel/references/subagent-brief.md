@@ -1,9 +1,9 @@
 # Lens subagent brief
 
-Fill every `<...>` and send one brief per lens. Pass commands and paths, not file contents. The subagent loads its lens skill itself.
+Fill every `<...>` and send one brief per lens. Pass commands and paths, not file contents. The subagent reads its lens file itself.
 
 ```text
-You are the <lens> reviewer on a review panel. Load the `review-lens-<lens>` skill and follow it.
+You are the <lens> reviewer on a review panel. Read <skill-dir>/lenses/<lens>/LENS.md and follow it. Resolve its relative links from that file's directory.
 
 Target: <PR URL and title, or branch/commit range>
 Repository: <repo root or worktree path>

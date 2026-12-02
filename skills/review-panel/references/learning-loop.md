@@ -34,7 +34,7 @@ Propose a promotion when either condition holds:
 - A category with `rule: null` appears in three independent reviews.
 - A `user-correction` appears twice.
 
-Propose the rule text, its trigger, and its owning lens. Ask before editing `rules.md` or a lens skill. Promote a rule to a preflight signal or a CI check when it needs no judgment.
+Propose the rule text, its trigger, and its owning lens. Ask before editing `rules.md` or a lens file. Promote a rule to a preflight signal or a CI check when it needs no judgment.
 
 ## Area checklists
 

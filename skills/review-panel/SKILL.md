@@ -1,11 +1,14 @@
 ---
 name: review-panel
-description: Review a pull request, branch, or commit range by assessing its risk, choosing review lenses, and running one subagent per lens, including optional live verification. Use when the user asks for a review, a full review, a review panel, or "review PR <n>". For a single aspect such as only API or only security, the matching review-lens-* skill is enough.
+description: Review a pull request, branch, or commit range by assessing its risk, choosing review lenses, and running one subagent per lens, including optional live verification. Name one lens, such as "security" or "api", to review a single aspect.
+disable-model-invocation: true
 ---
 
 # Review panel
 
-The lead (you) understands the change, rates its risk, picks lenses, and dispatches one subagent per lens. The lead then judges the findings and writes one report. The lead does not read lens skills; each subagent loads its own.
+The lead (you) understands the change, rates its risk, picks lenses, and dispatches one subagent per lens. The lead then judges the findings and writes one report. Each lens lives in `lenses/<lens>/LENS.md`. The lead does not read lens files; each subagent reads its own.
+
+When the user names one lens, follow [Single lens](#single-lens) instead of steps 2-7.
 
 All findings follow [references/findings-contract.md](references/findings-contract.md). Recurring checks live in [references/rules.md](references/rules.md). Checks for one part of the codebase live in area checklists under [references/areas/](references/areas/README.md).
 
@@ -51,15 +54,15 @@ Overall risk is the highest factor. Released contracts need backward compatibili
 
 ## 4. Choose lenses
 
-| Lens | Skill | Use when |
+| Lens | File | Use when |
 | --- | --- | --- |
-| Correctness | `review-lens-correctness` | Any runtime code change. Lifecycle, concurrency, errors, resource bounds, mixed versions. |
-| Code | `review-lens-code` | Any code change. Tests, structure, crate boundaries, naming, sibling sites, docs drift. |
-| API | `review-lens-api` | Public API factor is medium or high, or preflight shows `public-api`, `cli`, or `config` areas. |
-| Security | `review-lens-security` | Preflight shows `security-boundary`, or the change touches auth, credentials, policy, mounts, network egress, or untrusted input. |
-| Pragmatism | `review-lens-pragmatism` | Medium or high maintenance cost, or more code than the intent seems to need. |
-| Alternatives | `review-lens-alternatives` | High overall risk, a new abstraction or protocol, or a design choice the PR does not justify. |
-| Verify | `review-lens-verify` | Any user-visible behavior change. It runs the change live and tries to break it. |
+| Correctness | [lenses/correctness](lenses/correctness/LENS.md) | Any runtime code change. Lifecycle, concurrency, errors, resource bounds, mixed versions. |
+| Code | [lenses/code](lenses/code/LENS.md) | Any code change. Tests, structure, crate boundaries, naming, sibling sites, docs drift. |
+| API | [lenses/api](lenses/api/LENS.md) | Public API factor is medium or high, or preflight shows `public-api`, `cli`, or `config` areas. |
+| Security | [lenses/security](lenses/security/LENS.md) | Preflight shows `security-boundary`, or the change touches auth, credentials, policy, mounts, network egress, or untrusted input. |
+| Pragmatism | [lenses/pragmatism](lenses/pragmatism/LENS.md) | Medium or high maintenance cost, or more code than the intent seems to need. |
+| Alternatives | [lenses/alternatives](lenses/alternatives/LENS.md) | High overall risk, a new abstraction or protocol, or a design choice the PR does not justify. |
+| Verify | [lenses/verify](lenses/verify/LENS.md) | Any user-visible behavior change. It runs the change live and tries to break it. |
 
 Minimum sets by overall risk:
 
@@ -126,6 +129,16 @@ Verdict: ship | fix <ids> first | rethink (<one-line reason>)
 Write findings in plain language. Lead with what the persona observes, then the mechanism. Use a diagram only when it clarifies a flow or state better than prose. Use Mermaid or SVG, never ASCII art.
 
 Do not post comments, approve, or push. Offer to draft PR comments for the accepted findings.
+
+## Single lens
+
+When the user names one lens, such as "review the security of PR 12":
+
+1. Pin the target as in step 1.
+2. Skip the risk rating and lens choice.
+3. Read `lenses/<lens>/LENS.md` and apply it yourself, without a subagent. Read the area checklists from preflight and the rules the lens owns.
+4. For the verify lens, decide its cost tier as in step 6, and ask the user yourself when it needs a go-ahead.
+5. Report in the step 8 shape, with only that lens. Omit the risk line.
 
 ## 9. Close
 

@@ -1,11 +1,6 @@
----
-name: review-lens-alternatives
-description: Design alternatives review lens - proposes two or three materially different ways to solve the same problem, including doing nothing, and compares them with the chosen approach on correctness, compatibility, maintenance cost, and rollout risk. Use when asked "is this the right approach", "what else could we do", or when dispatched by review-panel for a high-risk change, a new abstraction, or a new protocol.
----
-
 # Alternatives lens
 
-Decide whether the chosen design is the right one, by comparing it with real alternatives. This lens reviews the approach, not the lines. Report in the shape of the review-panel findings contract (`../review-panel/references/findings-contract.md`), plus the comparison below.
+Decide whether the chosen design is the right one, by comparing it with real alternatives. This lens reviews the approach, not the lines. Report in the shape of the review-panel findings contract (`../../references/findings-contract.md`), plus the comparison below.
 
 When the brief lists area checklists, read them first. Apply the items tagged with this lens alongside the sections below, and cite the item when a finding relies on it.
 

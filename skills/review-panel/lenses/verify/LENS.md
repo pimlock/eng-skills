@@ -1,11 +1,6 @@
----
-name: review-lens-verify
-description: Live verification lens for OpenShell changes - builds the change, runs a real gateway and CLI from the worktree, then tries to break it for correctness, UX and consistency, security, and performance, and leaves the environment running for the user. Use when asked to verify, live test, try, or break a change, or when dispatched by review-panel.
----
-
 # Verify lens
 
-Prove what the change does by running it, not by reading it. Then try to break it. Static lenses reason about the code. This lens produces observed evidence. Report in the shape of the review-panel findings contract (`../review-panel/references/findings-contract.md`). Every claim cites a command and its output.
+Prove what the change does by running it, not by reading it. Then try to break it. Static lenses reason about the code. This lens produces observed evidence. Report in the shape of the review-panel findings contract (`../../references/findings-contract.md`). Every claim cites a command and its output.
 
 When the brief lists area checklists, read them first. Apply the items tagged with this lens alongside the sections below, and cite the item when a finding relies on it.
 
@@ -29,7 +24,7 @@ This lens runs in two phases, because setup can take a long time and the user de
 3. Run the environment check. `--base` makes it recommend whether images need a rebuild:
 
    ```shell
-   uv run --no-project python <skill-dir>/scripts/review_env.py --worktree <worktree> plan --base <base-sha>
+   uv run --no-project python <skill-dir>/lenses/verify/scripts/review_env.py --worktree <worktree> plan --base <base-sha>
    ```
 
 4. Return the plan to the lead and stop. Keep it under 200 words:
@@ -58,7 +53,7 @@ Tiers:
    Create the demo sandbox from an image that has common tools. The default image has no curl, Python, or npm:
 
    ```shell
-   openshell sandbox create --name review-demo --from ghcr.io/nvidia/openshell-community/sandboxes/base:latest --policy <skill-dir>/assets/base-policy.yaml --detach
+   openshell sandbox create --name review-demo --from ghcr.io/nvidia/openshell-community/sandboxes/base:latest --policy <skill-dir>/lenses/verify/assets/base-policy.yaml --detach
    ```
 
    Use `--detach` for any sandbox that should stay running. `create -- <command>` leaves the sandbox in phase Completed.

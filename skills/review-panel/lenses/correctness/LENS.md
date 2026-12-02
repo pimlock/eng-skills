@@ -1,11 +1,6 @@
----
-name: review-lens-correctness
-description: Correctness review lens for a code change - lifecycle and state transitions, concurrency, error paths, resource bounds, upgrade and mixed-version behavior, networking and streaming, and dependency upgrades. Use when asked whether a change actually works under failure, restart, cancellation, or version skew, or when dispatched by review-panel.
----
-
 # Correctness lens
 
-Find the ways the change does the wrong thing at runtime. Report in the shape of the review-panel findings contract (`../review-panel/references/findings-contract.md`). Read it first when no brief supplied it.
+Find the ways the change does the wrong thing at runtime. Report in the shape of the review-panel findings contract (`../../references/findings-contract.md`). Read it first when no brief supplied it.
 
 When the brief lists area checklists, read them first. Apply the items tagged with this lens alongside the sections below, and cite the item when a finding relies on it.
 
@@ -26,7 +21,7 @@ For each transition, ask where state lives, who owns it, and what observes compl
 
 ## 3. Apply the owned rules
 
-Rules from `../review-panel/references/rules.md`:
+Rules from `../../references/rules.md`:
 
 - **R5 mixed versions.** Required when the change touches the gateway-supervisor protocol, a compute driver, or persisted state. Answer each row, and mark it n/a only with a reason:
 

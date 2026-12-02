@@ -1,11 +1,6 @@
----
-name: review-lens-api
-description: API review lens for OpenShell and similar projects - compatibility, contract correctness, data-model quality, protocol behavior, SDK and CLI parity, configuration schemas, and release-phase rules. Use when a change touches protobuf or gRPC, SDK APIs, CLI commands or output, Helm values or gateway config, extension protocols, HTTP endpoints, or event formats, or when dispatched by review-panel.
----
-
 # API lens
 
-Review changed contracts from the consumer's perspective. Find compatibility failures and contract-to-implementation mismatches. A stylistic deviation is not a finding unless the project adopted the standard it violates. Report in the shape of the review-panel findings contract (`../review-panel/references/findings-contract.md`).
+Review changed contracts from the consumer's perspective. Find compatibility failures and contract-to-implementation mismatches. A stylistic deviation is not a finding unless the project adopted the standard it violates. Report in the shape of the review-panel findings contract (`../../references/findings-contract.md`).
 
 When the brief lists area checklists, read them first. Apply the items tagged with this lens alongside the sections below, and cite the item when a finding relies on it.
 

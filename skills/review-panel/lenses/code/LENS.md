@@ -1,11 +1,6 @@
----
-name: review-lens-code
-description: Code quality review lens - test value (tautological or mock-only tests, missing regression tests, CI wiring), module and crate structure, dependency direction and boundaries, naming consistency with sibling code, sibling sites and dead code, and documentation drift. Use when asked to review tests, structure, or consistency of a change, or when dispatched by review-panel.
----
-
 # Code lens
 
-Judge whether the change leaves the codebase easier or harder to work in. Report in the shape of the review-panel findings contract (`../review-panel/references/findings-contract.md`).
+Judge whether the change leaves the codebase easier or harder to work in. Report in the shape of the review-panel findings contract (`../../references/findings-contract.md`).
 
 When the brief lists area checklists, read them first. Apply the items tagged with this lens alongside the sections below, and cite the item when a finding relies on it.
 
